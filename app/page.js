@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { HistoryTable } from "@/components/history-table";
 import { ShareBars } from "@/components/share-bars";
 import { TrendChart } from "@/components/trend-chart";
@@ -34,7 +35,6 @@ function StatCard({ label, value, delta, description }) {
 export default function HomePage() {
   const dashboard = loadAhrefsDashboard();
   const {
-    fileName,
     range,
     latest,
     summaryCards,
@@ -53,6 +53,18 @@ export default function HomePage() {
     <main className="page-shell">
       <section className="hero">
         <div className="hero-copy">
+          <div className="hero-brand">
+            <div className="hero-brandmark">
+              <Image
+                src="/seolab-logo.png"
+                alt="SeoLab"
+                width={180}
+                height={90}
+                priority
+              />
+            </div>
+            <span className="hero-brand-label">SeoLab report view</span>
+          </div>
           <p className="eyebrow">Next.js · Ahrefs export</p>
           <h1>Codere Colombia SEO performance dashboard</h1>
           <p className="hero-text">
@@ -61,10 +73,6 @@ export default function HomePage() {
           </p>
         </div>
         <div className="hero-meta">
-          <div>
-            <span>Archivo</span>
-            <strong>{fileName}</strong>
-          </div>
           <div>
             <span>Cobertura</span>
             <strong>
