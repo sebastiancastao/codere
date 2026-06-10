@@ -341,10 +341,19 @@ a {
   stroke-width: 1;
 }
 
+.chart-grid-soft {
+  stroke-dasharray: 4 8;
+}
+
 .chart-label {
   fill: rgba(17, 34, 53, 0.56);
   font-family: var(--font-mono);
   font-size: 11px;
+}
+
+.axis-label {
+  fill: rgba(17, 34, 53, 0.82);
+  font-size: 12px;
 }
 
 .chart-label-bottom {
@@ -409,6 +418,111 @@ a {
   height: 100%;
   border-radius: inherit;
   background: var(--bar-accent);
+}
+
+.competitor-panel {
+  min-height: 100%;
+}
+
+.competitor-note,
+.competitor-summary-copy {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.competitor-bubble {
+  fill: rgba(11, 143, 138, 0.18);
+  stroke: rgba(17, 34, 53, 0.32);
+  stroke-width: 1.5;
+}
+
+.competitor-bubble.is-primary {
+  fill: rgba(229, 107, 74, 0.28);
+  stroke: var(--coral);
+  stroke-width: 2.5;
+}
+
+.competitor-label,
+.competitor-value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.competitor-value {
+  fill: rgba(17, 34, 53, 0.68);
+}
+
+.competitor-chip-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 18px;
+}
+
+.competitor-chip {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.competitor-chip span,
+.competitor-chip small,
+.competitor-name span {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.competitor-chip strong {
+  display: block;
+  margin: 8px 0 6px;
+  font-size: 1.15rem;
+  font-family: var(--font-mono);
+}
+
+.competitor-table-wrap {
+  margin-top: 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.competitor-table {
+  min-width: 720px;
+}
+
+.competitor-row.is-highlight {
+  background: rgba(229, 107, 74, 0.08);
+}
+
+.competitor-name strong {
+  display: block;
+}
+
+.comp-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.comp-delta-positive {
+  color: #0b6657;
+  background: rgba(11, 143, 138, 0.16);
+}
+
+.comp-delta-negative {
+  color: #a63f24;
+  background: rgba(229, 107, 74, 0.16);
+}
+
+.comp-delta-neutral {
+  color: var(--ink-soft);
+  background: rgba(17, 34, 53, 0.08);
 }
 
 .table-panel {
@@ -530,6 +644,10 @@ thead th:first-child {
   }
 
   .stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .competitor-chip-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 

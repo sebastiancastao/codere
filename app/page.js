@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { CompetitorMap } from "@/components/competitor-map";
+import { CompetitorTable } from "@/components/competitor-table";
 import { HistoryTable } from "@/components/history-table";
 import { ShareBars } from "@/components/share-bars";
 import { TrendChart } from "@/components/trend-chart";
@@ -45,6 +47,7 @@ export default function HomePage() {
     brandBreakdown,
     entityBreakdown,
     intentBreakdown,
+    competitors,
     columns,
     records,
   } = dashboard;
@@ -69,7 +72,8 @@ export default function HomePage() {
           <h1>Codere Colombia SEO performance dashboard</h1>
           <p className="hero-text">
             Lectura directa del CSV para revisar evolución orgánica, mezcla de
-            marca, valor por intención y distribución de rankings.
+            marca, valor por intención, distribución de rankings y benchmark
+            competitivo.
           </p>
         </div>
         <div className="hero-meta">
@@ -114,6 +118,16 @@ export default function HomePage() {
           <StatCard key={card.label} {...card} />
         ))}
       </section>
+
+      {competitors ? (
+        <section className="two-column">
+          <CompetitorMap entries={competitors.entries} />
+          <CompetitorTable
+            summary={competitors.summary}
+            entries={competitors.entries}
+          />
+        </section>
+      ) : null}
 
       <section className="two-column">
         <TrendChart
